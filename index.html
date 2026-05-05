@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruby Souza | Luxury Real Estate — Arizona</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --dark: #0a0a0a;
+      --soft-dark: #131313;
+      --cream: #faf6f0;
+      --warm-white: #fdfbf7;
+      --gold: #c5a255;
+      --gold-light: #d4b96a;
+      --gold-pale: rgba(197,162,85,.12);
+      --muted: #8a7e72;
+      --white: #ffffff;
+      --text-light: #e8dfcf;
+      --border-subtle: rgba(197,162,85,.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Montserrat", sans-serif;
+      color: var(--dark);
+      background: var(--cream);
+      line-height: 1.7;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ── Navbar ── */
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 26px 7%;
+      color: var(--white);
+      transition: background .5s ease, padding .4s ease, box-shadow .4s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(10,10,10,.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 16px 7%;
+      box-shadow: 0 2px 40px rgba(0,0,0,.3);
+    }
+
+    .logo {
+      font-family: "Cinzel", serif;
+      font-size: 1.15rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 400;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 4px;
+      transition: color .3s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width .35s ease, left .35s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+      left: 0;
+    }
+
+    /* ── Hero ── */
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -20%;
+      width: 80%;
+      height: 200%;
+      background: radial-gradient(ellipse, rgba(197,162,85,.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 140px 7% 120px;
+      background: linear-gradient(100deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.82) 50%, rgba(0,0,0,.2) 100%);
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      font-size: .7rem;
+      margin-bottom: 22px;
+      font-weight: 500;
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-text .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin-right: 14px;
+    }
+
+    h1 {
+      font-family: "Cinzel", serif;
+      font-size: clamp(3.4rem, 7vw, 7rem);
+      line-height: .92;
+      letter-spacing: 4px;
+      margin-bottom: 24px;
+      font-weight: 400;
+    }
+
+    .hero-text h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: 1px;
+      margin-bottom: 28px;
+      color: var(--text-light);
+    }
+
+    .hero-text p {
+      max-width: 480px;
+      font-size: .95rem;
+      color: #b8ad9e;
+      margin-bottom: 44px;
+      letter-spacing: .3px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 34px;
+      border: 1px solid var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: .7rem;
+      font-weight: 500;
+      font-family: inherit;
+      transition: all .4s cubic-bezier(.25,.8,.25,1);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--white);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .4s cubic-bezier(.25,.8,.25,1);
+      z-index: -1;
+    }
+
+    .btn:hover::before {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .btn.primary {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    .btn.primary::before {
+      background: var(--white);
+    }
+
+    .btn:hover {
+      color: var(--dark);
+      border-color: var(--white);
+    }
+
+    .hero-image {
+      background-image: url("ruby-hero.png");
+      background-size: cover;
+      background-position: center top;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .hero-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10,10,10,.15) 0%, transparent 40%, rgba(10,10,10,.1) 100%);
+    }
+
+    /* ── Gold flourish divider ── */
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .divider-icon {
+      color: var(--gold);
+      font-size: .85rem;
+      letter-spacing: 6px;
+    }
+
+    /* ── Sections ── */
+
+    section {
+      padding: 110px 7%;
+    }
+
+    .section-title {
+      font-family: "Cinzel", serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+      margin-bottom: 14px;
+      font-weight: 400;
+      letter-spacing: 2px;
+    }
+
+    .section-subtitle {
+      font-family: "Cormorant Garamond", serif;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 54px;
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.8;
+    }
+
+    /* ── About ── */
+
+    .about {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 80px;
+      align-items: center;
+      background: var(--cream);
+    }
+
+    .about .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin-right: 14px;
+    }
+
+    .about-card {
+      background: var(--white);
+      padding: 52px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.06);
+      border-left: 3px solid var(--gold);
+      position: relative;
+    }
+
+    .about-card::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      right: -1px;
+      width: 60px;
+      height: 60px;
+      border-top: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .about-card p {
+      font-size: .95rem;
+      line-height: 1.85;
+      color: #5a5347;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+    .stat {
+      background: var(--cream);
+      padding: 28px 20px;
+      text-align: center;
+      border: 1px solid rgba(197,162,85,.15);
+      transition: all .35s ease;
+    }
+
+    .stat:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(197,162,85,.1);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: "Cinzel", serif;
+      color: var(--gold);
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .stat span {
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+
+    /* ── Services ── */
+
+    .services {
+      background: var(--soft-dark);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .services::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(197,162,85,.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .services .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin-right: 14px;
+    }
+
+    .services .section-subtitle {
+      color: #b8ad9e;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      padding: 44px 36px;
+      min-height: 280px;
+      position: relative;
+      transition: all .4s cubic-bezier(.25,.8,.25,1);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: scaleX(0);
+      transition: transform .5s ease;
+    }
+
+    .card:hover {
+      background: rgba(255,255,255,.06);
+      border-color: rgba(197,162,85,.25);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,.25);
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card-number {
+      font-family: "Cinzel", serif;
+      color: rgba(197,162,85,.2);
+      font-size: 3.5rem;
+      line-height: 1;
+      margin-bottom: 20px;
+      font-weight: 400;
+    }
+
+    .card h3 {
+      font-family: "Cinzel", serif;
+      color: var(--gold);
+      margin-bottom: 16px;
+      font-size: 1.2rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    .card p {
+      color: #9a9189;
+      font-size: .9rem;
+      line-height: 1.75;
+    }
+
+    /* ── Testimonial ── */
+
+    .testimonial {
+      background: var(--dark);
+      color: var(--white);
+      text-align: center;
+      padding: 100px 7%;
+      position: relative;
+    }
+
+    .testimonial::before {
+      content: "\201C";
+      font-family: "Cinzel", serif;
+      font-size: 10rem;
+      color: rgba(197,162,85,.08);
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .testimonial blockquote {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.8;
+      max-width: 750px;
+      margin: 0 auto 30px;
+      color: var(--text-light);
+    }
+
+    .testimonial cite {
+      font-family: "Montserrat", sans-serif;
+      font-style: normal;
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+
+    /* ── Featured Listings ── */
+
+    .featured {
+      background: var(--warm-white);
+    }
+
+    .featured .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin-right: 14px;
+    }
+
+    .listing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .listing {
+      background: white;
+      overflow: hidden;
+      box-shadow: 0 15px 50px rgba(0,0,0,.06);
+      transition: all .45s cubic-bezier(.25,.8,.25,1);
+      position: relative;
+    }
+
+    .listing:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 70px rgba(0,0,0,.12);
+    }
+
+    .listing-img {
+      height: 260px;
+      background: linear-gradient(135deg, #c4b08a, #8a7560);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .listing-img::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(10,10,10,.5) 100%);
+      z-index: 1;
+    }
+
+    .listing-img::after {
+      content: "Featured";
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 6px 14px;
+      font-size: .65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    .listing-body {
+      padding: 28px;
+      border-top: 2px solid var(--gold-pale);
+    }
+
+    .listing-body h3 {
+      font-family: "Cinzel", serif;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      font-weight: 500;
+      letter-spacing: .5px;
+    }
+
+    .listing-body p {
+      font-size: .85rem;
+      color: var(--muted);
+      letter-spacing: .5px;
+    }
+
+    /* ── Contact ── */
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      background: var(--dark);
+      color: var(--white);
+      position: relative;
+    }
+
+    .contact::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(197,162,85,.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin-right: 14px;
+    }
+
+    .contact p {
+      color: #b8ad9e;
+      line-height: 1.85;
+    }
+
+    .contact-details {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-details p {
+      font-size: .9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-details strong {
+      color: var(--gold);
+      font-weight: 500;
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      min-width: 100px;
+    }
+
+    form {
+      display: grid;
+      gap: 18px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 16px 20px;
+      border: 1px solid rgba(197,162,85,.2);
+      background: rgba(255,255,255,.03);
+      color: white;
+      font-family: inherit;
+      font-size: .88rem;
+      font-weight: 300;
+      letter-spacing: .5px;
+      transition: border-color .3s ease, background .3s ease;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--gold);
+      background: rgba(197,162,85,.05);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #706860;
+      font-weight: 300;
+    }
+
+    select {
+      appearance: none;
+      cursor: pointer;
+    }
+
+    select option {
+      background: var(--dark);
+      color: var(--white);
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    form .btn {
+      justify-self: start;
+    }
+
+    /* ── Footer ── */
+
+    footer {
+      background: #050505;
+      color: #8a7e72;
+      padding: 40px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: .78rem;
+      letter-spacing: 1px;
+      border-top: 1px solid rgba(197,162,85,.1);
+    }
+
+    footer .footer-brand {
+      font-family: "Cinzel", serif;
+      letter-spacing: 3px;
+      font-size: .8rem;
+      color: var(--gold);
+    }
+
+    /* ── Scroll animations ── */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity .8s cubic-bezier(.25,.8,.25,1), transform .8s cubic-bezier(.25,.8,.25,1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Responsive ── */
+
+    @media (max-width: 900px) {
+      .navbar {
+        background: rgba(10,10,10,.85);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image {
+        min-height: 55vh;
+        order: -1;
+      }
+
+      .hero-text {
+        padding: 80px 7% 70px;
+        background: var(--dark);
+      }
+
+      .about, .contact {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .cards, .listing-grid, .stats {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 80px 7%;
+      }
+
+      .testimonial {
+        padding: 80px 7%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2.8rem;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      .hero-text {
+        padding: 70px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="logo">&nbsp;</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#listings">Listings</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <div class="eyebrow">Arizona Luxury Real Estate</div>
+        <h1>Ruby<br>Souza</h1>
+        <h2>Elevating the Art of Real Estate</h2>
+        <p>White-glove service. Strategic precision. Every detail curated for an exceptional experience.</p>
+        <div class="hero-buttons">
+          <a href="#listings" class="btn primary">View Listings</a>
+          <a href="#contact" class="btn">Book Consultation</a>
+        </div>
+      </div>
+      <div class="hero-image" aria-label="Ruby Souza real estate agent portrait"></div>
+    </section>
+
+    <!-- Divider -->
+    <div class="divider" style="background:var(--cream);padding:30px 0;">
+      <span class="divider-icon">&#9830;</span>
+    </div>
+
+    <section class="about" id="about">
+      <div class="reveal">
+        <div class="eyebrow">Meet Ruby</div>
+        <h2 class="section-title">A Refined Approach<br>to Real Estate</h2>
+        <p class="section-subtitle">
+          Ruby Souza helps clients navigate the real estate market with confidence, clarity, and an
+          uncompromising level of care. From first-time buyers to luxury sellers, every client receives
+          a bespoke strategy and elevated service.
+        </p>
+      </div>
+
+      <div class="about-card reveal">
+        <p>
+          Whether you are purchasing your first home, upgrading to your dream property, relocating,
+          or preparing to sell, Ruby brings a detail-focused approach designed to make every step
+          feel effortless, organized, and successful.
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <strong>01</strong>
+            <span>Strategy</span>
+          </div>
+          <div class="stat">
+            <strong>02</strong>
+            <span>Service</span>
+          </div>
+          <div class="stat">
+            <strong>03</strong>
+            <span>Results</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="eyebrow reveal">Services</div>
+      <h2 class="section-title reveal">Tailored Real Estate Services</h2>
+      <p class="section-subtitle reveal">
+        Thoughtful guidance for discerning buyers, strategic sellers, and
+        homeowners ready for their next chapter.
+      </p>
+
+      <div class="cards">
+        <div class="card reveal">
+          <div class="card-number">01</div>
+          <h3>Buy With Confidence</h3>
+          <p>Curated property searches, expert offer strategy, neighborhood insight, and dedicated support from first showing to closing day.</p>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-number">02</div>
+          <h3>Sell With Strategy</h3>
+          <p>Luxury positioning, strategic pricing, polished marketing preparation, and a refined plan to attract qualified, motivated buyers.</p>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-number">03</div>
+          <h3>Relocation Concierge</h3>
+          <p>Seamless guidance for clients moving into or across Arizona — a smooth, organized transition from start to finish.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section class="testimonial">
+      <blockquote class="reveal">
+        Ruby made every step of selling our home feel effortless. Her attention to detail, market expertise, and genuine care set her apart from anyone we've worked with before.
+      </blockquote>
+      <cite class="reveal">— A Satisfied Client</cite>
+    </section>
+
+    <section class="featured" id="listings">
+      <div class="eyebrow reveal">Featured Homes</div>
+      <h2 class="section-title reveal">Curated Listings</h2>
+      <p class="section-subtitle reveal">
+        A selection of exceptional properties. Connect this section to your MLS/IDX provider to display active listings.
+      </p>
+
+      <div class="listing-grid">
+        <div class="listing reveal">
+          <div class="listing-img"></div>
+          <div class="listing-body">
+            <h3>Luxury Desert Estate</h3>
+            <p>Queen Creek, AZ</p>
+          </div>
+        </div>
+
+        <div class="listing reveal">
+          <div class="listing-img"></div>
+          <div class="listing-body">
+            <h3>Modern Family Home</h3>
+            <p>Gilbert, AZ</p>
+          </div>
+        </div>
+
+        <div class="listing reveal">
+          <div class="listing-img"></div>
+          <div class="listing-body">
+            <h3>Resort-Style Living</h3>
+            <p>Scottsdale, AZ</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="reveal">
+        <div class="eyebrow">Get in Touch</div>
+        <h2 class="section-title">Book a Consultation</h2>
+        <p>
+          Ready to buy, sell, or begin planning your next chapter? Reach out and Ruby will
+          personally follow up with you.
+        </p>
+        <div class="contact-details">
+          <p><strong>Email</strong> ruby@example.com</p>
+          <p><strong>Phone</strong> (623) 000-0000</p>
+          <p><strong>Serving</strong> Arizona</p>
+        </div>
+      </div>
+
+      <form class="reveal">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <input type="tel" placeholder="Phone Number">
+        <select>
+          <option>I want to buy a home</option>
+          <option>I want to sell a home</option>
+          <option>I am relocating</option>
+          <option>I have a general question</option>
+        </select>
+        <textarea placeholder="Tell Ruby how she can help..."></textarea>
+        <button class="btn primary" type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">Ruby Souza</div>
+    <div>&copy; 2026 Ruby Souza &middot; All rights reserved</div>
+    <div>Luxury Real Estate &middot; Arizona</div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const nav = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
